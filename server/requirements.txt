@@ -1,0 +1,9 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+httpx==0.28.1
+beautifulsoup4==4.12.3
+lxml==5.3.0
+
+# 想让后端自动识别验证码就取消下一行注释（会多装 onnxruntime，镜像大 ~400MB）。
+# 不装也能用：登录时会返回验证码图片，在网页里手填一次即可。
+# ddddocr==1.5.6

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: keschedule
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: SESSION_TTL
+        value: "1500"
+      - key: MAX_LOGIN_ATTEMPTS
+        value: "2"
