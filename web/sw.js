@@ -2,7 +2,7 @@
  * 只缓存自己的静态文件；课表数据在 localStorage，不经过这里。
  * 改了前端文件后，记得把 VERSION 改一下，iPhone 上才会换新。
  */
-const VERSION = 'keschedule-web-1.1.0';
+const VERSION = 'keschedule-web-1.2.0';
 const ASSETS = [
   './',
   './index.html',
