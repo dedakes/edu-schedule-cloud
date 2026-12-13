@@ -7,6 +7,7 @@ const ASSETS = [
   './',
   './index.html',
   './css/app.css',
+  './css/sync-float.css',
   './js/core.js',
   './js/app.js',
   './js/sync.js',

@@ -1,0 +1,71 @@
+/* ---- 打开网页时的同步浮窗 ---- */
+.sync-float {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(76px + var(--safe-bottom));
+  z-index: 55;
+  padding: 13px 15px 14px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: 0 14px 34px rgba(16, 22, 36, .22);
+  animation: float-in .22s cubic-bezier(.32, .9, .32, 1);
+}
+.sync-float[hidden] { display: none; }
+
+@keyframes float-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sync-float-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  line-height: 1;
+  font-size: 18px;
+  color: var(--text-3);
+  border-radius: 50%;
+}
+.sync-float-close:active { background: var(--surface-2); }
+
+.sync-float-title {
+  margin: 0 24px 3px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.sync-float-sub {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-2);
+  word-break: break-all;
+}
+.sync-float-sub[data-kind="error"] { color: var(--danger); }
+.sync-float-sub[data-kind="ok"] { color: var(--primary); }
+
+.sync-float-captcha { margin: 0 0 10px; }
+
+.sync-float-actions {
+  display: flex;
+  gap: 10px;
+}
+.sync-float-actions .btn { flex: 1; padding: 9px 0; font-size: 14px; }
+.sync-float-actions .btn.ghost { flex: 0 0 auto; padding: 9px 16px; }
+
+@media (min-width: 640px) {
+  .sync-float {
+    left: 50%;
+    right: auto;
+    width: 420px;
+    transform: translateX(-50%);
+    animation: none;
+  }
+}
