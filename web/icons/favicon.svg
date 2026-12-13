@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="课表助手">
+  <rect width="64" height="64" rx="15" fill="#3B6FF6"/>
+  <g fill="#FFFFFF">
+    <rect x="14.7" y="14.7" width="9.5" height="9.5" rx="1.6"/>
+    <rect x="27.2" y="14.7" width="9.5" height="9.5" rx="1.6"/>
+    <rect x="39.8" y="14.7" width="9.5" height="9.5" rx="1.6"/>
+    <rect x="14.7" y="27.2" width="9.5" height="9.5" rx="1.6"/>
+    <rect x="27.2" y="27.2" width="9.5" height="9.5" rx="1.6"/>
+    <rect x="39.8" y="27.2" width="9.5" height="9.5" rx="1.6"/>
+    <rect x="14.7" y="39.8" width="9.5" height="9.5" rx="1.6"/>
+    <rect x="27.2" y="39.8" width="9.5" height="9.5" rx="1.6"/>
+    <rect x="39.8" y="39.8" width="9.5" height="9.5" rx="1.6"/>
+  </g>
+</svg>

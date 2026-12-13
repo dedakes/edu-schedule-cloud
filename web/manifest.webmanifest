@@ -1,0 +1,20 @@
+{
+  "name": "课表助手",
+  "short_name": "课表",
+  "description": "读取学校教务系统的个人课表，打开网页自动同步，可添加到主屏幕。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6FA",
+  "theme_color": "#3B6FF6",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
