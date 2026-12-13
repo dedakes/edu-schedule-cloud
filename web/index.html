@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>课表助手</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="课表助手 iOS 网页版：周课表、周次切换、课程管理，可添加到 iPhone 主屏幕离线使用。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="课表">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1117" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="appbar">
+    <button class="week-pill" id="weekPill" type="button">
+      <span class="week-title" id="weekTitle">第 1 周</span>
+      <span class="week-range" id="weekRange">未设开学日期</span>
+    </button>
+    <button class="ghost-btn" id="todayBtn" type="button">今天</button>
+  </header>
+
+  <div class="install-tip" id="installTip" hidden>
+    <span>点底部「分享」按钮 →「添加到主屏幕」，以后就像 App 一样打开。</span>
+    <button type="button" id="installTipClose">知道了</button>
+  </div>
+
+  <nav class="week-strip" id="weekStrip" aria-label="选择周次"></nav>
+
+  <main class="view view-schedule" id="viewSchedule">
+    <div class="board" id="board">
+      <div class="board-inner" id="boardInner"></div>
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4">
+          <rect x="7" y="10" width="34" height="31" rx="6"></rect>
+          <path d="M7 20h34M16 6v7M32 6v7"></path>
+          <path d="M15 27h6M27 27h6M15 34h6M27 34h6"></path>
+        </svg>
+      </div>
+      <h2>还没有课表</h2>
+      <p>从安卓版「三个点 → 导出日历」拿到 .ics，发到这台 iPhone 后导入；也可以手动加、或先看示例。</p>
+      <div class="empty-actions">
+        <button class="btn primary" type="button" id="emptyImport">导入 .ics</button>
+        <button class="btn" type="button" id="emptyAdd">手动添加</button>
+        <button class="btn ghost" type="button" id="emptyDemo">看看示例课表</button>
+      </div>
+    </div>
+  </main>
+
+  <main class="view view-settings" id="viewSettings" hidden>
+    <section class="panel">
+      <h2>学期</h2>
+      <label class="field">
+        <span>学期名称</span>
+        <input id="setTermLabel" type="text" placeholder="如 2026-2027 第一学期" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>开学第一周的周一</span>
+        <input id="setTermStart" type="date">
+      </label>
+      <p class="hint" id="termHint">填了开学日期，才能显示「当前第几周」、导出带日期的日历。</p>
+    </section>
+
+    <section class="panel">
+      <h2>作息时间</h2>
+      <label class="field">
+        <span>第 1 节开始</span>
+        <input id="setFirstStart" type="time" step="60">
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>每节时长（分钟）</span>
+          <input id="setLesson" type="number" inputmode="numeric" min="10" max="120" step="5">
+        </label>
+        <label class="field">
+          <span>课间（分钟）</span>
+          <input id="setBreak" type="number" inputmode="numeric" min="0" max="40" step="5">
+        </label>
+      </div>
+      <label class="field">
+        <span>每天节数</span>
+        <input id="setSections" type="number" inputmode="numeric" min="8" max="16">
+      </label>
+      <p class="hint" id="timetablePreview"></p>
+    </section>
+
+    <section class="panel">
+      <h2>显示</h2>
+      <label class="row">
+        <span>隐藏周末</span>
+        <input id="setHideWeekend" class="switch" type="checkbox">
+      </label>
+      <label class="field">
+        <span>主题</span>
+        <select id="setTheme">
+          <option value="auto">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">深色</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="panel" id="panelJwxt">
+      <h2>教务系统</h2>
+      <p class="hint">填学校教务系统网址和账号，网页会通过你自己的后端登录并抓取课表；账号密码只保存在这台设备上。</p>
+      <label class="field">
+        <span>后端地址</span>
+        <input id="syncApi" type="url" placeholder="https://你的服务.onrender.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span>学校教务系统网址</span>
+        <input id="syncUrl" type="text" placeholder="jwxt.example.edu.cn" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>学号</span>
+          <input id="syncUser" type="text" autocomplete="username" autocapitalize="off" spellcheck="false">
+        </label>
+        <label class="field">
+          <span>密码</span>
+          <input id="syncPass" type="password" autocomplete="current-password">
+        </label>
+      </div>
+      <div class="captcha-row" id="syncCaptchaRow" hidden>
+        <img id="syncCaptchaImg" alt="验证码" width="88" height="32">
+        <input id="syncCaptcha" type="text" inputmode="text" placeholder="填验证码" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" type="button" id="syncBtn">登录并抓课表</button>
+        <button class="btn ghost" type="button" id="syncForget">清除账号</button>
+      </div>
+      <p class="hint" id="syncStatus">还没设置</p>
+    </section>
+
+    <section class="panel">
+      <h2>数据</h2>
+      <button class="list-btn" type="button" id="btnImportIcs">从 .ics 导入（安卓版导出的日历）</button>
+      <button class="list-btn" type="button" id="btnImportJson">从 JSON 备份导入</button>
+      <button class="list-btn" type="button" id="btnExportIcs">导出 .ics 到系统日历</button>
+      <button class="list-btn" type="button" id="btnExportJson">导出 JSON 备份</button>
+      <button class="list-btn danger" type="button" id="btnClear">清空本机数据</button>
+      <p class="hint">数据只存在这台设备的 Safari 里，苹果不会帮你备份网页数据。换手机或清理浏览器数据前，先导出 JSON 备份。</p>
+    </section>
+
+    <section class="panel about">
+      <h2>关于</h2>
+      <p class="about-title">课表助手 · 网页版 1.1.0</p>
+      <p class="hint">和安卓版共用一套数据：可用「教务系统」自动同步，也可导入安卓版导出的 .ics；这里导出的 .ics 又能进系统日历，上课前 15 分钟自动提醒。</p>
+      <p class="hint">浏览器的跨域限制决定了网页不能自己登录教务系统，登录由配置好的后端代做；账号密码只存在这台设备，不上传到别处。</p>
+    </section>
+  </main>
+
+  <button class="fab" id="fab" type="button" aria-label="新增课程">+</button>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab on" type="button" data-tab="schedule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>
+      <span>课表</span>
+    </button>
+    <button class="tab" type="button" data-tab="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3.5v2M12 18.5v2M4.6 7.8l1.7 1M17.7 15.2l1.7 1M4.6 16.2l1.7-1M17.7 8.8l1.7-1"></path></svg>
+      <span>设置</span>
+    </button>
+  </nav>
+</div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<section class="sheet" id="sheet" hidden aria-modal="true" role="dialog"></section>
+<div class="toast" id="toast" hidden></div>
+
+<input type="file" id="fileIcs" accept=".ics,text/calendar" hidden>
+<input type="file" id="fileJson" accept=".json,application/json,text/plain" hidden>
+
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sync.js"></script>
+</body>
+</html>
